@@ -10,8 +10,7 @@ As páginas completas previstas nos requisitos, autenticação, autorização po
 
 ## Etapa 1 — CRUDs com LocalStorage
 
-O registro de código indicado para a primeira entrega é o [commit `0c63d97`](https://github.com/diegobochnia/BaseCamp/tree/0c63d978128d7e1c3f8e37a46319e0b08475bd09) (`0c63d978128d7e1c3f8e37a46319e0b08475bd09`), com a mensagem “Atualização do README BaseCamp”. Confirme que esse commit corresponde à versão entregue antes de usá-lo como evidência oficial.
-
+O registro de código indicado para a primeira entrega é o [commit `0c63d97`](https://github.com/diegobochnia/BaseCamp/tree/0c63d978128d7e1c3f8e37a46319e0b08475bd09) (`0c63d978128d7e1c3f8e37a46319e0b08475bd09`), com a mensagem “Atualização do README BaseCamp”. 
 Nesta etapa, cada módulo mantinha sua lista de objetos no LocalStorage do navegador. Os dados não eram compartilhados entre navegadores ou perfis de navegador, e essa versão não utilizava o banco MySQL.
 
 ## Etapa 2 — CRUDs com PHP e MySQL
