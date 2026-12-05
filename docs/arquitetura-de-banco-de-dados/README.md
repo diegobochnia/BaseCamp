@@ -24,16 +24,16 @@ Documentação da modelagem e implementação do banco de dados relacional do Ba
 
 Modelar e implementar o armazenamento dos dados de um grupo escoteiro, contemplando usuários e perfis, seções, integrantes, atividades, inscrições, conquistas, comunicação e movimentações financeiras.
 
-O banco apoia as funcionalidades descritas na [documentação de Engenharia de Requisitos](../engenharia-de-requisitos/README.md). As restrições de acesso também dependem da validação realizada pela aplicação.
+O banco apoia as funcionalidades descritas na [documentação de Engenharia de Requisitos](../engenharia-de-requisitos/README.md). As restrições de acesso da aplicação também dependem da validação realizada pelo servidor.
 
 ## Modelos
 
-| Modelo | Editável | PDF |
+| Modelo | Arquivo editável | PDF |
 | --- | --- | --- |
 | Conceitual | [Conceitual-BaseCamp.drawio](modelos/Conceitual-BaseCamp.drawio) | [Conceitual-BaseCamp.drawio.pdf](modelos/Conceitual-BaseCamp.drawio.pdf) |
 | Lógico | [Logico-BaseCamp.drawio](modelos/Logico-BaseCamp.drawio) | [Lógico-BaseCamp.drawio.pdf](modelos/Lógico-BaseCamp.drawio.pdf) |
 
-O modelo conceitual possui 13 entidades. O modelo lógico possui 16 tabelas, pois os relacionamentos de atribuição de perfis, inscrição em atividades e concessão de conquistas também geram tabelas associativas.
+O modelo conceitual possui 13 entidades. O modelo lógico possui 16 tabelas, incluindo tabelas associativas para atribuição de perfis, inscrição em atividades e concessão de conquistas.
 
 ## Tabelas
 
@@ -47,58 +47,39 @@ O modelo conceitual possui 13 entidades. O modelo lógico possui 16 tabelas, poi
 
 As tabelas associativas são:
 
-- `usuario_perfil`: permite atribuir mais de um perfil ao mesmo usuário.
-- `participacao`: vincula integrante e atividade e registra inscrição, cancelamento e presença.
-- `integrante_conquista`: vincula integrante e conquista e registra a data e o usuário responsável pela concessão.
+- `usuario_perfil`: relaciona usuários e perfis.
+- `participacao`: relaciona integrantes e atividades, registrando inscrição, cancelamento e presença.
+- `integrante_conquista`: relaciona integrantes e conquistas, registrando data e responsável pela concessão.
 
 ## Scripts SQL
 
 | Arquivo | Finalidade |
 | --- | --- |
-| [01_estrutura.sql](sql/01_estrutura.sql) | Criação do banco, das 16 tabelas, das chaves, dos índices e das restrições. |
-| [02_dados.sql](sql/02_dados.sql) | Inserção de 95 registros fictícios para demonstração. |
-| [03_relatorios.sql](sql/03_relatorios.sql) | Três relatórios com `INNER JOIN`, acompanhados de suas descrições. |
-| [04_validacao.sql](sql/04_validacao.sql) | Consultas de verificação das tabelas, dos vínculos e dos dados. |
+| [Script consolidado](../../database/basecamp_v2.sql) | Criação do banco, estrutura, dados fictícios, relatórios e consultas de validação. |
+| [01_estrutura.sql](sql/01_estrutura.sql) | Criação do banco, tabelas, chaves, índices e restrições. |
+| [02_dados.sql](sql/02_dados.sql) | Inserção de dados fictícios para demonstração. |
+| [03_relatorios.sql](sql/03_relatorios.sql) | Consultas de relatório com `INNER JOIN`. |
+| [04_validacao.sql](sql/04_validacao.sql) | Consultas para conferir tabelas, vínculos e dados. |
+| [VALIDACAO.txt](sql/VALIDACAO.txt) | Registro dos testes de rejeição. |
+| [README dos scripts SQL](sql/README.md) | Instruções de importação e descrição dos arquivos. |
 
-Também estão disponíveis o [script completo](sql/basecamp_v2_completo.sql), as [instruções detalhadas de execução](sql/README.md) e o [registro dos testes](sql/VALIDACAO.txt).
-
-## Execução no XAMPP
-
-### Requisitos de execução
-
-- XAMPP com Apache e o serviço identificado como MySQL iniciados.
-- Acesso ao phpMyAdmin.
-- MariaDB 10.4 ou superior, ou MySQL 8.0.16 ou superior, para aplicação das restrições utilizadas.
-- Arquivos SQL em UTF-8.
-
-### Importação dos scripts separados
-
-1. Abra o phpMyAdmin e selecione a aba **Importar**.
-2. Importe `01_estrutura.sql`, usando o formato **SQL** e a codificação **utf-8**.
-3. O script cria e seleciona o banco `basecamp_v2`.
-4. Importe `02_dados.sql` para carregar os dados fictícios.
-5. Execute `03_relatorios.sql` para consultar os três relatórios.
-6. Execute `04_validacao.sql` para conferir a estrutura e os dados.
-
-Como alternativa, importe apenas `sql/basecamp_v2_completo.sql`. Não execute o arquivo completo e os scripts de criação/carga novamente no mesmo banco.
-
-Os scripts devem ser importados uma vez em um banco novo. Não apagam nem migram o banco da entrega anterior. Se `basecamp_v2` já contiver tabelas ou dados, utilize um novo nome e altere os comandos `CREATE DATABASE` e `USE` de todos os scripts que serão executados.
+Para instalar o banco, escolha o script consolidado ou siga as instruções para importar os scripts separados. Não execute as duas opções no mesmo banco.
 
 ## Relatórios
 
 | Relatório | Informações apresentadas | Resultado inicial |
 | --- | --- | --- |
-| Usuários e seus perfis de acesso | Nome, e-mail, perfil e data de atribuição. Um usuário com dois perfis aparece em duas linhas. | 11 linhas |
-| Participantes das atividades | Grupo, seção da atividade, atividade, integrante, situação da inscrição e presença. Inclui inscrições canceladas, identificadas no resultado. | 8 linhas |
-| Conquistas obtidas pelos integrantes | Integrante, conquista, critérios, data, responsável e observação da concessão. | 6 linhas |
+| Usuários e seus perfis | Nome, e-mail, perfil e data de atribuição. Um usuário com mais de um perfil aparece em mais de uma linha. | 11 linhas |
+| Participantes das atividades | Grupo, seção da atividade, atividade, integrante, situação da inscrição e presença. | 8 linhas |
+| Conquistas obtidas | Integrante, conquista, critérios, data, responsável e observação da concessão. | 6 linhas |
 
-Como utilizam `INNER JOIN`, os relatórios apresentam somente registros que possuem os vínculos necessários. As quantidades correspondem à carga fictícia inicial e mudam conforme os dados são alterados.
+Os relatórios utilizam `INNER JOIN` e apresentam somente registros que possuem os vínculos necessários. As quantidades correspondem à carga fictícia inicial e mudam conforme os dados são alterados.
 
-A seção apresentada no relatório de participantes é a seção da atividade. Isso preserva a interpretação do histórico quando o integrante é transferido.
+A seção apresentada no relatório de participantes é a seção da atividade. Isso preserva a interpretação do histórico quando um integrante é transferido.
 
 ## Integridade dos dados
 
-O SQL define chaves primárias, 24 chaves estrangeiras, restrições de unicidade e verificações de domínio. Entre as regras aplicadas diretamente estão:
+O SQL define chaves primárias, 24 chaves estrangeiras, restrições de unicidade e verificações de domínio. Entre as regras aplicadas estão:
 
 - Impedir e-mails e identificadores de login repetidos.
 - Impedir duas inscrições para o mesmo integrante na mesma atividade.
@@ -109,36 +90,63 @@ O SQL define chaves primárias, 24 chaves estrangeiras, restrições de unicidad
 - Verificar a coerência entre cancelamento e data de cancelamento.
 - Verificar a coerência entre visibilidade e seção destinatária de avisos e eventos.
 
-O saldo é calculado a partir das entradas e saídas; não é armazenado em uma tabela de caixa. Calendário, painel e histórico também consultam dados existentes.
+O saldo é calculado a partir das entradas e saídas; não é armazenado em uma tabela própria de caixa.
 
-## Perfis e regras da aplicação
+## Atividades práticas de Banco de Dados
 
-O sistema atende um grupo escoteiro nesta versão. O público consulta informações públicas sem conta. Os perfis internos são escoteiro, chefe e administrador, e uma pessoa pode acumular perfis.
+Além da modelagem conceitual e lógica e da implementação do banco, foram realizadas consultas para explorar as tabelas e os registros do BaseCamp.
 
-O chefe gerencia as seções sob sua responsabilidade. O administrador possui acesso geral ao grupo, incluindo contas, cadastro de integrantes, seções, FAQ e financeiro.
+O trabalho também incluiu o controle de permissões com `CREATE USER`, `GRANT` e `REVOKE`; o uso de transações com `START TRANSACTION`, `COMMIT` e `ROLLBACK`; e uma demonstração de concorrência com duas conexões e bloqueio de registros usando `SELECT ... FOR UPDATE`.
 
-As chaves estrangeiras confirmam a existência dos registros, mas não verificam sozinhas as permissões do usuário. A integração deve validar sessão, usuário ativo, perfis, seções autorizadas, prazos de inscrição, registro de presença e operações em atividades canceladas.
-
-O pacote não instala triggers, procedimentos ou contas de servidor para representar os perfis da aplicação. O cadastro das credenciais também não implementa a tela de login ou a API de autenticação.
+Essas atividades abordaram o controle de acesso aos dados, a confirmação ou o cancelamento de alterações relacionadas e a coordenação de operações simultâneas no banco.
 
 ## Dados fictícios
 
-A carga contém 95 registros, com nomes e contatos de demonstração. As quantidades por tabela refletem o domínio: há um grupo, três perfis e quatro ramos.
+A carga contém 95 registros com nomes e contatos de demonstração. Há um grupo, três perfis e quatro ramos. Os endereços de e-mail de demonstração utilizam o domínio `.example`.
 
-- Contas de demonstração: `usuario1@basecamp.example` até `usuario10@basecamp.example`.
-- Senha de demonstração: `BaseCamp@2026`, armazenada como hash bcrypt.
-- Usuário 1: administrador; usuários 2 e 3: chefes; usuários 4 a 9: escoteiros; usuário 10: administrador e chefe.
-- Totais financeiros iniciais: entradas de **950,00**, saídas de **250,00** e saldo de **700,00**.
+Os totais financeiros iniciais são entradas de **950,00**, saídas de **250,00** e saldo de **700,00**.
 
-Campos opcionais podem apresentar `NULL`, como foto, telefone, observação e chefe de uma seção sem coordenador. Isso não representa erro de importação.
+Campos opcionais podem apresentar `NULL`, como telefone, foto, observação e chefe de uma seção sem coordenador. Isso não representa erro de importação.
+
+## Perfis e regras da aplicação
+
+O modelo contempla os perfis de escoteiro, chefe e administrador, e permite que uma pessoa tenha mais de um perfil.
+
+O chefe gerencia as seções sob sua responsabilidade. O administrador possui acesso geral ao grupo, incluindo contas, integrantes, seções, perguntas frequentes e financeiro.
+
+As chaves estrangeiras confirmam a existência dos registros, mas não verificam sozinhas as permissões do usuário. A aplicação precisa validar sessão, usuário ativo, perfis, seções autorizadas, prazos de inscrição, registro de presença e operações em atividades canceladas.
+
+O banco não instala contas de servidor para representar os perfis da aplicação. A tela de login e a autenticação também não estão implementadas nesta entrega web.
+
+## Execução no XAMPP
+
+### Requisitos
+
+- XAMPP com Apache e MySQL iniciados.
+- Acesso ao phpMyAdmin.
+- MariaDB 10.4 ou superior ou MySQL 8.0.16 ou superior para aplicação das restrições utilizadas.
+- Arquivos SQL em UTF-8.
+
+### Importação dos scripts separados
+
+1. Abra o phpMyAdmin e selecione a aba **Importar**.
+2. Importe `01_estrutura.sql`, usando o formato SQL e a codificação UTF-8.
+3. O script cria e seleciona o banco `basecamp_v2`.
+4. Importe `02_dados.sql` para carregar os dados fictícios.
+5. Execute `03_relatorios.sql` para consultar os relatórios.
+6. Execute `04_validacao.sql` para conferir a estrutura e os dados.
+
+Como alternativa, importe apenas o [script consolidado](../../database/basecamp_v2.sql). Não execute o script consolidado e os scripts de criação e carga novamente no mesmo banco.
+
+Os scripts de criação e carga devem ser importados em um banco novo. Eles não apagam nem migram os dados de outra versão. Se `basecamp_v2` já contiver tabelas ou dados, utilize um banco separado para a instalação.
 
 ## Validação
 
-A estrutura, a carga e os relatórios foram executados no motor MariaDB 10.11.14, em modo bootstrap. Foram conferidas as contagens das 16 tabelas, os resultados dos relatórios e o saldo financeiro.
+A estrutura, a carga e os relatórios foram executados em MariaDB 10.11.14 no ambiente de preparação. Foram conferidas as contagens das 16 tabelas, os resultados dos relatórios e o saldo financeiro.
 
-Também foram executados 12 testes de rejeição com os códigos de erro esperados, cobrindo duplicações, referência inexistente, exclusão com histórico, valor negativo, datas inválidas, visibilidade incoerente, cancelamento sem data e tipo financeiro inválido.
+Também foram executados 12 testes de rejeição com os códigos de erro esperados, cobrindo duplicações, referências inexistentes, exclusões com histórico, valores e datas inválidos e outras restrições.
 
-A importação e as consultas de conferência foram confirmadas pela equipe no phpMyAdmin do XAMPP em 20/10/2026. Foram verificados os seguintes resultados:
+Em 20/10/2026, a equipe confirmou a importação e as consultas de conferência no phpMyAdmin do XAMPP:
 
 | Verificação local | Resultado |
 | --- | --- |
@@ -154,64 +162,29 @@ A importação e as consultas de conferência foram confirmadas pela equipe no p
 | Entradas financeiras | 950,00 |
 | Saídas financeiras | 250,00 |
 | Saldo financeiro | 700,00 |
-| Verificações de inconsistência | 7 verificações com zero problemas |
+| Verificações de inconsistência | 7 verificações sem problemas |
 
-Os 12 testes de rejeição descritos anteriormente foram executados no ambiente MariaDB de preparação; não foram repetidos no XAMPP nesta conferência. As consultas locais verificam a estrutura e os dados existentes e não comprovam, por si só, o bloqueio de todas as operações inválidas ou a implementação das permissões da aplicação.
+Os 12 testes de rejeição foram executados no ambiente MariaDB de preparação e não foram repetidos no XAMPP durante essa conferência. As consultas locais verificam a estrutura e os dados existentes, mas não comprovam por si só a implementação de todas as permissões da aplicação.
 
 ### Evidências
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| [1.png](evidências/1.png) | Relatório de usuários e perfis, com 11 linhas. |
-| [2.png](evidências/2.png) | Relatório de participantes, com 8 linhas. |
-| [3.png](evidências/3.png) | Relatório de conquistas, com 6 linhas. |
+| [1.png](evidências/1.png) | Relatório de usuários e perfis. |
+| [2.png](evidências/2.png) | Relatório de participantes. |
+| [3.png](evidências/3.png) | Relatório de conquistas. |
 | [tabelas.png](evidências/tabelas.png) | Estrutura com 16 tabelas e 95 registros. |
 | [restricoes.png](evidências/restricoes.png) | Contagem de tabelas, PK, FK, UNIQUE e CHECK. |
-| [contagem-registros.png](evidências/contagem-registros.png) | Quantidade exata de registros por tabela. |
+| [contagem-registros.png](evidências/contagem-registros.png) | Quantidade de registros por tabela. |
 | [resumo-financeiro.png](evidências/resumo-financeiro.png) | Entradas, saídas e saldo. |
-| [validacao-inconsistencias.png](evidências/validacao-inconsistencias.png) | Sete verificações, todas com zero problemas. |
-
-As verificações procuram usuários sem login ou perfil, coordenadores sem perfil de chefe, concessões sem responsável autorizado, lançamentos sem administrador e avisos/eventos com grupo inconsistente. A verificação das concessões usa a seção atual do integrante; após transferências, a autorização deve ser avaliada no momento da concessão.
-
-### Execução das consultas de validação
-
-Na conferência pelo phpMyAdmin, a execução em lote encontrou uma consulta de contagem no contexto de `information_schema`. Para concluir a verificação, as consultas foram executadas por etapas, com referências explícitas ao banco `basecamp_v2`. Se esse erro ocorrer, selecione `basecamp_v2`, execute `USE basecamp_v2;` e utilize `basecamp_v2.nome_da_tabela` nas consultas dos dados. Nas consultas de metadados, use os filtros `table_schema = 'basecamp_v2'` ou `constraint_schema = 'basecamp_v2'`.
-
-### Apresentação
-
-A apresentação de Banco de Dados foi entregue no AVA e não integra este repositório.
+| [validacao-inconsistencias.png](evidências/validacao-inconsistencias.png) | Sete verificações sem inconsistências. |
 
 ## Evolução da modelagem
 
-A entrega anterior utilizou 14 tabelas. A revisão acrescentou `evento` e `pergunta_frequente`, além de atualizar campos e relacionamentos das demais tabelas para acompanhar os requisitos atuais.
+A entrega anterior utilizava 14 tabelas. A versão revisada passou a contemplar `evento` e `pergunta_frequente` e atualizou campos e relacionamentos para acompanhar os requisitos do projeto.
 
-O banco antigo corresponde à entrega anterior. A versão revisada é instalada separadamente em `basecamp_v2`; não há migração automática entre as duas versões.
+A versão revisada é instalada separadamente no banco `basecamp_v2`; não há migração automática entre as versões.
 
-## Organização da pasta
+## Apresentação
 
-```text
-arquitetura-de-banco-de-dados/
-├── README.md
-├── modelos/
-│   ├── Conceitual-BaseCamp.drawio
-│   ├── Conceitual-BaseCamp.drawio.pdf
-│   ├── Logico-BaseCamp.drawio
-│   └── Lógico-BaseCamp.drawio.pdf
-├── sql/
-│   ├── 01_estrutura.sql
-│   ├── 02_dados.sql
-│   ├── 03_relatorios.sql
-│   ├── 04_validacao.sql
-│   ├── basecamp_v2_completo.sql
-│   ├── README.md
-│   └── VALIDACAO.txt
-└── evidências/
-    ├── 1.png
-    ├── 2.png
-    ├── 3.png
-    ├── tabelas.png
-    ├── restricoes.png
-    ├── contagem-registros.png
-    ├── resumo-financeiro.png
-    └── validacao-inconsistencias.png
-```
+A apresentação de Banco de Dados foi entregue ao professor. A documentação, os modelos, os scripts SQL e as evidências relacionados ao trabalho estão organizados neste repositório.
