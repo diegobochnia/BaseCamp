@@ -1,45 +1,54 @@
-# BaseCamp
+# BaseCamp — Sistema de Gestão Escoteira
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![Status](https://img.shields.io/badge/status-conclu%C3%ADdo%20no%20escopo%20acad%C3%AAmico-green)
 
-Aplicação web para apoiar a organização de um grupo escoteiro, desenvolvida pela equipe **Escoteiros do BOB** no curso de Engenharia de Software da **PUCPR**.
+Projeto interdisciplinar desenvolvido pela equipe **Escoteiros do BOB** no curso de Engenharia de Software da **PUCPR**. A aplicação apoia o gerenciamento de atividades, avisos, conquistas, integrantes e seções de um grupo escoteiro.
 
-Nesta entrega de Desenvolvimento Web, os módulos de Avisos, Atividades, Conquistas, Integrantes e Seções permitem cadastrar, listar, editar e excluir registros. Os dados são persistidos em um banco relacional acessado pelo PHP.
+## Status do projeto
 
-## Objetivo
+As entregas acadêmicas previstas para a equipe foram concluídas e apresentadas nas disciplinas de Engenharia de Requisitos, Arquitetura de Banco de Dados e Desenvolvimento Web. Este repositório registra os artefatos dessas disciplinas e a versão web com cinco CRUDs integrados a PHP e MySQL.
 
-Centralizar atividades, participação dos integrantes, conquistas, avisos e movimentações financeiras de um grupo escoteiro. Disponibilizar informações institucionais ao público e funcionalidades internas conforme o perfil do usuário.
+O escopo web implementado neste repositório compreende os CRUDs de Avisos, Atividades, Conquistas, Integrantes e Seções. Login, autenticação, autorização por perfil e as demais páginas previstas nos requisitos não estão implementados nesta entrega. Os requisitos e modelos descrevem o sistema planejado e não devem ser interpretados como funcionalidades já disponíveis.
 
+Uma versão expandida para portfólio, com páginas completas, segurança e perfis de usuário, é um trabalho individual futuro e ficará em repositório separado. Ela não faz parte do escopo concluído por esta equipe.
+
+## Evolução das entregas
+
+1. **Primeira entrega de Desenvolvimento Web:** cinco CRUDs independentes com JavaScript e LocalStorage, executados localmente. O registro dessa etapa está em [Desenvolvimento Web](docs/desenvolvimento-web/README.md), com referência a um commit específico.
+2. **Entrega integrada:** os cinco CRUDs passaram a usar endpoints PHP, `fetch` e banco MySQL/MariaDB. A execução local depende de Apache e MySQL/MariaDB no XAMPP.
+3. **Engenharia de Requisitos:** quatro sprints entregues e apresentadas. Os documentos e o escopo de cada sprint estão descritos em [Engenharia de Requisitos](docs/engenharia-de-requisitos/README.md).
+4. **Arquitetura de Banco de Dados:** modelos conceitual e lógico, scripts SQL para estrutura, dados, relatórios e validações estão em [Arquitetura de Banco de Dados](docs/arquitetura-de-banco-de-dados/README.md).
 
 ## Tecnologias
 
-- **Front-end** — HTML5, CSS com Tailwind via CDN e JavaScript com `fetch`.
-- **Back-end** — PHP com MySQLi e respostas em JSON.
-- **Banco de dados** — MySQL ou MariaDB, com script SQL para criar e popular o banco.
-- **Ambiente local** — XAMPP com Apache e phpMyAdmin.
-- **Versionamento e modelagem** — Git, GitHub, draw.io e Astah.
+- **Interface:** HTML, CSS e JavaScript; Tailwind CSS é carregado por CDN.
+- **Comunicação:** chamadas `fetch` para endpoints PHP que retornam JSON.
+- **Servidor:** PHP com MySQLi.
+- **Banco:** MySQL ou MariaDB.
+- **Ambiente local:** XAMPP, Apache e phpMyAdmin.
+- **Documentação e modelagem:** Git, GitHub, draw.io e Astah.
 
-## Como executar no XAMPP
+## Executar a versão integrada no XAMPP
 
-1. Copie a pasta do projeto para `C:\xampp\htdocs\base-camp`. A página inicial deve estar em `C:\xampp\htdocs\base-camp\src\index.html`.
-2. No painel do XAMPP, inicie o **Apache** e o **MySQL**.
-3. Abra o [phpMyAdmin](http://localhost/phpmyadmin/), vá à aba **Importar** e selecione o arquivo [basecamp_v2.sql](docs/arquitetura-de-banco-de-dados/sql/basecamp_v2.sql). Na primeira instalação, o script cria o banco `basecamp_v2` e carrega 16 tabelas com dados de exemplo. Se esse banco já estiver carregado, use-o sem reimportar o script.
-4. Confira a configuração de [conexao.php](src/assets/php/conexao.php). A configuração padrão do projeto usa servidor `localhost`, usuário `root`, senha vazia e banco `basecamp_v2`. Se o seu ambiente usa outras credenciais, ajuste-as nesse arquivo.
-5. Abra o [BaseCamp no navegador](http://localhost/base-camp/src/) e escolha um módulo no menu. Se a pasta tiver outro nome, ajuste o endereço.
+1. Copie a pasta do projeto para `C:\xampp\htdocs\base-camp`. A página inicial deve ficar em `C:\xampp\htdocs\base-camp\src\index.html`.
+2. Inicie Apache e MySQL no XAMPP.
+3. No phpMyAdmin, importe o script completo [`database/basecamp_v2.sql`](database/basecamp_v2.sql). Ele cria o banco `basecamp_v2` e inclui a estrutura, dados de demonstração, relatórios e consultas de validação. Alternativamente, use os scripts separados em [`docs/arquitetura-de-banco-de-dados/sql/`](docs/arquitetura-de-banco-de-dados/sql/), seguindo as instruções do [README de SQL](docs/arquitetura-de-banco-de-dados/sql/README.md).
+4. Confira as credenciais em [`src/assets/php/conexao.php`](src/assets/php/conexao.php). O arquivo do projeto usa `localhost`, usuário `root`, senha vazia e banco `basecamp_v2`; ajuste conforme a instalação local.
+5. Acesse `http://localhost/base-camp/src/` e abra um dos cinco módulos.
 
-O script indica compatibilidade com MariaDB 10.4 ou superior e MySQL 8.0.16 ou superior. A estilização usa Tailwind CSS via CDN e depende de acesso à internet.
+Use uma instalação de banco nova para importar o script: ele não é uma migração do banco de uma entrega anterior. O SQL e os READMEs de Banco de Dados informam as versões de MariaDB/MySQL consideradas. Tailwind via CDN requer acesso à internet.
 
-## Módulos e responsáveis
+## Módulos da entrega integrada
 
-| Módulo | Responsável | Tabelas principais |
+| Módulo | Responsável | Tabela principal |
 | --- | --- | --- |
 | Avisos | Diego Rhian Bochnia | `aviso` |
 | Atividades | Pedro Chaves Steck | `atividade` |
 | Conquistas | Vinicius Dias Marcondes da Cruz | `conquista` |
-| Integrantes | Guilherme Moczedlo Kadubitzki | `integrante`, `usuario` |
+| Integrantes | Guilherme Moczedlo Kadubitzki | `integrante` e `usuario` |
 | Seções | Luigi Ulbrich Pietrobon | `secao` |
 
-A autenticação e o controle de acesso estão fora do escopo desta entrega de CRUDs. A tela de login é um protótipo.
+Os endpoints PHP usam instruções preparadas nas operações que recebem valores e retornam JSON. A tela de login é um protótipo: não há autenticação ou controle de acesso implementados nesta entrega.
 
 ## Como os dados circulam
 
@@ -85,17 +94,9 @@ base-camp/
         └── secoes.html
 ```
 
-## Roteiro de teste
+## Documentação
 
-1. Abra cada módulo e confira a listagem.
-2. Cadastre um registro de teste e confirme que ele aparece na página.
-3. Edite o registro, atualize a página e confira se o valor alterado foi mantido. Abra o mesmo módulo em uma janela anônima para verificar se ele também aparece lá.
-4. Exclua o registro de teste e confirme que ele desaparece da listagem. Use um registro recém-criado sem vínculos. O banco pode impedir a exclusão de registros referenciados por outras tabelas.
-
-Em **Avisos**, confira também se a seção selecionada aparece ao reabrir a edição de um aviso com visibilidade **Uma seção**. Em um banco de teste, exclua o último aviso e verifique se a lista fica vazia sem recarregar a página.
-
-## Documentação por disciplina
-
-- [Arquitetura de Banco de Dados](docs/arquitetura-de-banco-de-dados/README.md)
-- [Desenvolvimento Web — registro da primeira entrega](docs/desenvolvimento-web/README.md)
-- [Engenharia de Requisitos](docs/engenharia-de-requisitos/README.md)
+- [Engenharia de Requisitos](docs/engenharia-de-requisitos/README.md) — quatro sprints e documentos de requisitos.
+- [Arquitetura de Banco de Dados](docs/arquitetura-de-banco-de-dados/README.md) — modelos, SQL, carga e validações documentadas.
+- [Scripts SQL](docs/arquitetura-de-banco-de-dados/sql/README.md) — opções de importação e conteúdo dos arquivos.
+- [Desenvolvimento Web](docs/desenvolvimento-web/README.md) — registro da primeira etapa LocalStorage e da etapa integrada PHP/MySQL.
