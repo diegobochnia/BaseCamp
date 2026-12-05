@@ -1,6 +1,6 @@
 # BaseCamp — Engenharia de Requisitos
 
-Documentação de Engenharia de Requisitos do projeto interdisciplinar BaseCamp, desenvolvido no curso de Engenharia de Software da PUCPR.
+Documentação da disciplina de Engenharia de Requisitos do projeto interdisciplinar BaseCamp, desenvolvido no curso de Engenharia de Software da PUCPR.
 
 ## Identificação
 
@@ -20,59 +20,42 @@ Documentação de Engenharia de Requisitos do projeto interdisciplinar BaseCamp,
 - Pedro Chaves Steck
 - Vinicius Dias Marcondes da Cruz
 
-## Objetivo do projeto
+## Objetivo e escopo
 
-Desenvolver uma aplicação web para apoiar a organização de um grupo escoteiro.  
-Centralizar atividades, participação dos integrantes, conquistas, avisos e movimentações financeiras.  
-Disponibilizar informações institucionais ao público e funcionalidades internas conforme o perfil do usuário.
+O projeto especifica uma aplicação web para apoiar a organização de um grupo escoteiro, reunindo atividades, participação, conquistas, avisos e movimentações financeiras, com informações públicas e funcionalidades internas previstas por perfil.
 
-## Escopo
+Os documentos de requisitos descrevem o comportamento planejado para o sistema completo. No repositório da equipe, a entrega web implementada está limitada a cinco CRUDs; autenticação, autorização por perfil e outras páginas previstas não devem ser consideradas implementadas apenas por constarem nos requisitos.
 
-O BaseCamp contempla um único grupo escoteiro, com uma área pública de apresentação e uma área interna de gerenciamento. O acesso às funcionalidades depende dos perfis e das seções vinculadas ao usuário.
-
-São três tipos principais de acesso: público, usuário e administrador do grupo. O tipo usuário compreende os papéis de escoteiro e chefe. O chefe gerencia as seções sob sua responsabilidade; o administrador possui acesso à administração geral do grupo, incluindo o financeiro.
-
-A primeira entrega de Desenvolvimento Web contempla cinco CRUDs independentes com armazenamento em LocalStorage. A integração com MySQL e a autenticação efetiva fazem parte da evolução do produto. Os requisitos documentam o comportamento previsto para a versão final, sem indicar que todas as funcionalidades já estejam implementadas.
-
-## Documentação
+## Documentação de apoio
 
 | Documento | Conteúdo |
 | --- | --- |
-| [Requisitos](requisitos.md) | 23 requisitos funcionais e 5 requisitos não funcionais. |
-| [Usuários e permissões](usuarios-e-permissoes.md) | Perfis de acesso, responsabilidades e matriz de permissões. |
-| [Páginas previstas](paginas-previstas.md) | Páginas da aplicação, funcionalidades e requisitos relacionados. |
-| [Regras de negócio](regras-de-negocio.md) | Restrições e condições que orientam o funcionamento do sistema. |
-| [Elicitação](elicitacao.md) | Fontes de informação, técnicas utilizadas no cenário acadêmico simulado e justificativas. |
+| [Requisitos](requisitos.md) | Requisitos funcionais e não funcionais. |
+| [Usuários e permissões](usuarios-e-permissoes.md) | Perfis, responsabilidades e matriz de permissões planejadas. |
+| [Páginas previstas](paginas-previstas.md) | Páginas e funcionalidades especificadas. |
+| [Regras de negócio](regras-de-negocio.md) | Restrições e condições do domínio. |
+| [Elicitação](elicitacao.md) | Fontes e técnicas descritas no cenário acadêmico. |
 
 ## Entregas por sprint
 
-| Sprint | Conteúdo | Arquivos |
+| Sprint | Conteúdo documentado | Arquivos |
 | --- | --- | --- |
-| Sprint 1 | Identificação da equipe, objetivo, 23 requisitos funcionais, 5 requisitos não funcionais, fontes de informação e técnicas de elicitação. | [Documento em PDF](entregas/sprint-01/BaseCamp_Sprint_1.pdf) |
-| Sprint 2 | Documentação revisada e diagrama de casos de uso. | [Documento em PDF](entregas/sprint-02/BaseCamp_Sprint_2.pdf) · [Diagrama em PDF](entregas/sprint-02/UCdiagrama-BaseCamp.pdf) · [Arquivo editável do Astah](entregas/sprint-02/BaseCamp.asta) |
-| Sprint 3 | Em revisão pela equipe. Documento consolidado das três sprints, incluindo o diagrama e cinco especificações de casos de uso: três funcionais e duas relacionadas a requisitos não funcionais. | [Documento consolidado em Word](entregas/sprint-03/BaseCamp_Sprint_3.docx) |
+| 1 | Objetivo, equipe, requisitos funcionais e não funcionais, fontes e técnicas de elicitação. | [Documento da Sprint 1 (PDF)](entregas/sprint-01/BaseCamp_Sprint_1.pdf) |
+| 2 | Revisão dos requisitos e diagrama de casos de uso. | [Documento da Sprint 2 (PDF)](entregas/sprint-02/BaseCamp_Sprint_2.pdf) · [Diagrama (PDF)](entregas/sprint-02/UCdiagrama-BaseCamp.pdf) · [Arquivo Astah](entregas/sprint-02/BaseCamp.asta) |
+| 3 | Documento consolidado das etapas anteriores e especificações de casos de uso. | [Documento da Sprint 3 (DOCX)](entregas/sprint-03/BaseCamp_Sprint_3.docx) |
+| 4 | Especificações de casos de teste para casos de uso selecionados e requisitos não funcionais. | [Documento da Sprint 4 (PDF)](entregas/sprint-04/BaseCamp_Sprint_4.pdf) |
 
-O documento da Sprint 3 reúne os materiais das três sprints. Os arquivos anteriores preservam as versões correspondentes às entregas de cada etapa. Os documentos Markdown desta pasta complementam a documentação e devem acompanhar as definições do projeto.
+As quatro sprints foram entregues e apresentadas pela equipe, conforme informado pelo grupo. Os arquivos desta pasta preservam os documentos incluídos no repositório.
 
-### Especificações da Sprint 3
+### Casos de uso e testes especificados
 
-| Identificador | Caso de uso | Requisitos relacionados |
-| --- | --- | --- |
-| UC01 | Gerenciar inscrições | RF04 |
-| UC02 | Registrar presença | RF05 |
-| UC03 | Conceder conquistas | RF06 e RF07 |
-| UC04 | Acessar funções protegidas | RNF04 — Segurança; RF19 e RF20 |
-| UC05 | Consultar atividades em diferentes telas | RNF01 — Responsividade; RF03 |
+O material da Sprint 3 especifica, entre outros, os casos de uso de gerenciar inscrições, registrar presença, conceder conquistas, acessar funções protegidas e consultar atividades em diferentes telas. A Sprint 4 detalha passos e resultados esperados para cenários desses casos de uso, incluindo sucesso, negação de acesso, prazo, dados inválidos e falha de gravação. Também especifica verificações de responsividade e segurança.
 
-As especificações apresentam descrição, atores, pré-condições, fluxo principal, fluxos alternativos, fluxos de exceção e pós-condições. Os cenários de segurança e responsividade também definem critérios de verificação; sua documentação não comprova testes executados.
+Esses arquivos registram requisitos e procedimentos de teste. Por si só, eles não comprovam que cada cenário foi executado nem que a aplicação completa atende aos resultados esperados. A entrega web deste repositório não implementa todas as funções descritas nos casos de uso.
 
-### PDF consolidado
+## Elicitação
 
-O documento consolidado da Sprint 3 está em revisão pela equipe. O DOCX permanece disponível nesta etapa; o PDF final será incluído em outro commit, após a revisão, com o respectivo link nesta seção.
-
-## Elicitação de requisitos
-
-A elicitação considera um cenário acadêmico simulado, conforme a orientação da disciplina. Os stakeholders são representados pela equipe; as técnicas descritas não correspondem a entrevistas ou questionários realizados com um grupo escoteiro real.
+A elicitação está descrita como cenário acadêmico simulado. Os papéis de stakeholder são representados pela equipe; o documento não afirma que foram realizadas entrevistas ou questionários com um grupo escoteiro real.
 
 ## Organização dos arquivos
 
@@ -91,6 +74,9 @@ engenharia-de-requisitos/
     │   ├── BaseCamp_Sprint_2.pdf
     │   ├── UCdiagrama-BaseCamp.pdf
     │   └── BaseCamp.asta
-    └── sprint-03/
-        └── BaseCamp_Sprint_3.docx
+    ├── sprint-03/
+    │   └── BaseCamp_Sprint_3.docx
+    └── sprint-04/
+        └── BaseCamp_Sprint_4.pdf
+```
 ```
