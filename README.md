@@ -100,3 +100,9 @@ base-camp/
 - [Arquitetura de Banco de Dados](docs/arquitetura-de-banco-de-dados/README.md) — modelos, SQL, carga e validações documentadas.
 - [Scripts SQL](docs/arquitetura-de-banco-de-dados/sql/README.md) — opções de importação e conteúdo dos arquivos.
 - [Desenvolvimento Web](docs/desenvolvimento-web/README.md) — registro da primeira etapa LocalStorage e da etapa integrada PHP/MySQL.
+
+## Contribuições da equipe
+
+| Área | Responsável |
+| --- | --- |
+| Organização e documentação das entregas do projeto | Diego Rhian Bochnia |
